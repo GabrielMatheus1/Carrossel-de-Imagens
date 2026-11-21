@@ -99,3 +99,32 @@ main:after {
 .botao-flex .botao.selecionado {
     background-color: #232555;
 }
+
+
+#som {
+    padding: 5px 10px ;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    line-height: 15px;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+    background: none;
+    color: aliceblue;
+    font-weight: bold;
+    border: 2px solid aliceblue;
+    transition: all 0.2s ease-in-out;
+}
+
+#som:hover {
+    background-color: aliceblue;
+    color: black;
+}
+
+#som:active {
+    transform: translate(2px, 3px);
+}
