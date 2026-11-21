@@ -1,9 +1,18 @@
 const botoesFlex = document.querySelectorAll(".botao");
 const imagens = document.querySelectorAll(".imagem");
 const informacao = document.querySelectorAll(".informacao");
-const audios = document.getElementsByTagName("audio");
-const btnSom = document.querySelector("#som")
-let musica = true
+const audio = document.querySelector("audio");
+const btnSom = document.querySelector("#som");
+
+function atualizarBotaoSom() {
+    const tocando = !audio.paused;
+    btnSom.textContent = tocando ? "⏸" : "▶";
+    btnSom.setAttribute("aria-label", tocando ? "Pausar música" : "Reproduzir música");
+}
+
+audio.addEventListener("play", atualizarBotaoSom);
+audio.addEventListener("pause", atualizarBotaoSom);
+atualizarBotaoSom();
 
 botoesFlex.forEach((botao, indice) => {
 
@@ -28,21 +37,15 @@ botoesFlex.forEach((botao, indice) => {
 });
 
 
-btnSom.addEventListener("click", () => {
-
-    if (musica) {
-        audios[0].muted = true;
-        audios[0].setAttribute("muted", "");
-        btnSom.textContent = '▶'
-        musica = false
-        
+btnSom.addEventListener("click", async () => {
+    if (audio.paused) {
+        try {
+            await audio.play();
+        } catch (erro) {
+            console.error("Não foi possível reproduzir a música:", erro);
+            atualizarBotaoSom();
+        }
     } else {
-        
-        audios[0].muted = false;
-        audios[0].setAttribute("muted", "");
-        btnSom.textContent = '⏸'
-        musica = true
-
+        audio.pause();
     }
-
-})
+});
